@@ -1,4 +1,4 @@
-<div align="center.">
+<div align="center">
 
 # 🛒 ShopFlow
 ### End-to-End DevOps CI/CD & GitOps Project.
@@ -429,6 +429,17 @@ docker compose up -d
 # User:  user@shopflow.in  / User2024
 # Admin: admin@shopflow.in / Admin2024
 ```
+
+### Verify the local backend
+
+After starting Docker Compose, check the service status and backend health endpoint:
+
+```bash
+docker compose ps
+curl -fsS http://localhost:5000/health
+```
+
+The backend health endpoint returns JSON with `status: healthy` and `service: shopflow-backend`. If you override `BACKEND_HOST_PORT` in your environment, use that host port instead of `5000`. This endpoint checks application responsiveness; it is not an end-to-end checkout test.
 
 ### Kubernetes Deployment
 
